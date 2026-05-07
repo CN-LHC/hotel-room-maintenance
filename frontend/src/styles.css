@@ -1,0 +1,805 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --app-bg: #070a0f;
+    --app-ink: #e6edf7;
+    --app-muted: #8b98aa;
+    --app-panel: rgba(11, 16, 24, 0.7);
+    --app-panel-strong: rgba(15, 23, 34, 0.86);
+    --app-soft: rgba(255, 255, 255, 0.04);
+    --app-soft-hover: rgba(255, 255, 255, 0.07);
+    --app-line: rgba(148, 163, 184, 0.16);
+    --app-grid: rgba(148, 163, 184, 0.06);
+    --app-grid-vertical: rgba(148, 163, 184, 0.04);
+    --app-accent: #78d4ff;
+    --app-accent-contrast: #070a0f;
+    --app-mint: #75e7b8;
+    --app-amber: #f8c56a;
+    --app-danger: #ff7b72;
+    --app-shadow-panel: 0 24px 80px rgba(0, 0, 0, 0.34);
+    --app-shadow-lift: 0 22px 60px rgba(0, 0, 0, 0.42);
+    --app-shadow-glow: 0 0 0 1px rgba(120, 212, 255, 0.14), 0 18px 60px rgba(120, 212, 255, 0.08);
+    --app-body-bg:
+      radial-gradient(circle at 12% 10%, rgba(120, 212, 255, 0.16), transparent 28rem),
+      radial-gradient(circle at 88% 2%, rgba(117, 231, 184, 0.12), transparent 30rem),
+      radial-gradient(circle at 50% 100%, rgba(248, 197, 106, 0.08), transparent 34rem),
+      linear-gradient(135deg, #070a0f 0%, #0b1018 44%, #111827 100%);
+    --el-color-primary: #78d4ff;
+    --el-color-primary-light-3: #57bce8;
+    --el-color-primary-light-5: #2c8fb7;
+    --el-color-primary-light-7: #1a526b;
+    --el-color-primary-light-9: rgba(120, 212, 255, 0.12);
+    --el-color-primary-dark-2: #a7e5ff;
+    --el-color-success: #75e7b8;
+    --el-color-warning: #f8c56a;
+    --el-color-danger: #ff7b72;
+    --el-text-color-primary: #e6edf7;
+    --el-text-color-regular: #b7c2d2;
+    --el-text-color-secondary: #8b98aa;
+    --el-border-color: rgba(148, 163, 184, 0.16);
+    --el-border-color-light: rgba(148, 163, 184, 0.12);
+    --el-fill-color-blank: rgba(15, 23, 34, 0.78);
+    --el-fill-color-light: rgba(120, 212, 255, 0.08);
+    --el-bg-color: #0b1018;
+    --el-bg-color-overlay: rgba(15, 23, 34, 0.96);
+    --el-border-radius-base: 16px;
+    color: #e6edf7;
+    font-family: 'SF Pro Display', 'SF Pro Text', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  }
+
+  html[data-theme='light'] {
+    --app-bg: #edf2f7;
+    --app-ink: #142033;
+    --app-muted: #64748b;
+    --app-panel: rgba(255, 255, 255, 0.74);
+    --app-panel-strong: rgba(255, 255, 255, 0.94);
+    --app-soft: rgba(15, 23, 42, 0.045);
+    --app-soft-hover: rgba(15, 23, 42, 0.075);
+    --app-line: rgba(100, 116, 139, 0.18);
+    --app-grid: rgba(100, 116, 139, 0.08);
+    --app-grid-vertical: rgba(100, 116, 139, 0.055);
+    --app-accent: #0b7fab;
+    --app-accent-contrast: #f8fbff;
+    --app-mint: #0f9f72;
+    --app-amber: #b87507;
+    --app-danger: #d84c45;
+    --app-shadow-panel: 0 24px 70px rgba(51, 65, 85, 0.14);
+    --app-shadow-lift: 0 24px 70px rgba(51, 65, 85, 0.2);
+    --app-shadow-glow: 0 0 0 1px rgba(11, 127, 171, 0.12), 0 18px 48px rgba(11, 127, 171, 0.08);
+    --app-body-bg:
+      radial-gradient(circle at 12% 8%, rgba(11, 127, 171, 0.16), transparent 30rem),
+      radial-gradient(circle at 88% 2%, rgba(15, 159, 114, 0.12), transparent 28rem),
+      radial-gradient(circle at 50% 100%, rgba(184, 117, 7, 0.1), transparent 34rem),
+      linear-gradient(135deg, #f8fafc 0%, #eef4f9 48%, #e8eef5 100%);
+    --el-color-primary: #0b7fab;
+    --el-color-primary-light-3: #3197bd;
+    --el-color-primary-light-5: #77bad2;
+    --el-color-primary-light-7: #b4dce9;
+    --el-color-primary-light-9: rgba(11, 127, 171, 0.1);
+    --el-color-primary-dark-2: #075e80;
+    --el-color-success: #0f9f72;
+    --el-color-warning: #b87507;
+    --el-color-danger: #d84c45;
+    --el-text-color-primary: #142033;
+    --el-text-color-regular: #334155;
+    --el-text-color-secondary: #64748b;
+    --el-border-color: rgba(100, 116, 139, 0.18);
+    --el-border-color-light: rgba(100, 116, 139, 0.12);
+    --el-fill-color-blank: rgba(255, 255, 255, 0.88);
+    --el-fill-color-light: rgba(11, 127, 171, 0.08);
+    --el-bg-color: #f8fafc;
+    --el-bg-color-overlay: rgba(255, 255, 255, 0.98);
+    color: var(--app-ink);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    @apply min-w-0 bg-surface-950 antialiased;
+  }
+
+  body {
+    @apply m-0 min-h-screen min-w-0 overflow-x-hidden;
+    color: var(--app-ink);
+    background: var(--app-body-bg);
+  }
+
+  body::before {
+    content: '';
+    @apply pointer-events-none fixed inset-0 z-[-1] opacity-40;
+    background-image:
+      linear-gradient(var(--app-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--app-grid-vertical) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(circle at 50% 15%, black, transparent 72%);
+  }
+
+  h1,
+  h2,
+  p {
+    @apply mt-0;
+  }
+
+  #app,
+  .el-card,
+  .el-card__body,
+  .el-form-item,
+  .el-input,
+  .el-select,
+  .el-date-editor,
+  .el-input-number {
+    @apply min-w-0;
+  }
+
+  .el-select,
+  .el-date-editor.el-input,
+  .el-date-editor.el-input__wrapper,
+  .el-input-number {
+    @apply w-full;
+  }
+}
+
+@layer components {
+  .shell {
+    width: min(1500px, calc(100% - clamp(20px, 4vw, 48px)));
+    @apply mx-auto py-5 md:py-7;
+  }
+
+  .hero {
+    @apply relative mb-4 grid overflow-hidden rounded-main border p-5 pr-28 backdrop-blur-2xl md:p-7 md:pr-40;
+    border-color: var(--app-line);
+    background: var(--app-panel);
+    box-shadow: var(--app-shadow-panel);
+  }
+
+  .hero::before {
+    content: '';
+    @apply pointer-events-none absolute inset-x-0 top-0 h-px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--app-accent) 72%, transparent),
+      transparent
+    );
+  }
+
+  .hero::after {
+    content: '';
+    @apply pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full blur-3xl;
+    background: color-mix(in srgb, var(--app-accent) 16%, transparent);
+  }
+
+  .eyebrow {
+    @apply mb-2 text-[0.7rem] font-semibold uppercase tracking-[0.22em];
+    color: color-mix(in srgb, var(--app-accent) 82%, transparent);
+  }
+
+  h1 {
+    @apply m-0 max-w-4xl text-[clamp(2.15rem,5vw,4.75rem)] font-semibold leading-[0.95] tracking-[-0.065em];
+    color: var(--app-ink);
+  }
+
+  h2 {
+    @apply m-0 text-base font-semibold tracking-[-0.02em] md:text-lg;
+    color: var(--app-ink);
+  }
+
+  .subtitle,
+  .module-card p,
+  .drawer-meta {
+    @apply mt-4 max-w-3xl text-sm leading-6;
+    color: var(--app-muted);
+  }
+
+  .theme-switcher {
+    @apply absolute right-5 top-5 flex w-fit items-center rounded-full px-2 py-1.5 text-xs font-medium backdrop-blur-xl md:right-7 md:top-7;
+  }
+
+  .main-nav {
+    @apply mb-5 flex w-max max-w-full gap-1 overflow-x-auto rounded-main border p-1.5 backdrop-blur-xl;
+    border-color: var(--app-line);
+    background: var(--app-panel);
+    box-shadow: var(--app-shadow-glow);
+    scrollbar-width: none;
+  }
+
+  .main-nav::-webkit-scrollbar {
+    @apply hidden;
+  }
+
+  .main-nav a {
+    @apply inline-flex h-9 items-center whitespace-nowrap rounded-[12px] px-4 text-sm font-medium no-underline transition-all duration-200;
+    color: var(--app-muted);
+  }
+
+  .main-nav a:hover {
+    color: var(--app-ink);
+    background: var(--app-soft-hover);
+  }
+
+  .main-nav a.router-link-active {
+    color: var(--app-ink);
+    background: color-mix(in srgb, var(--app-ink) 10%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--app-ink) 8%, transparent);
+  }
+
+  .summary-grid {
+    @apply grid gap-3;
+    grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  }
+
+  .stat-card,
+  .toolbar-card,
+  .module-card,
+  .room-card {
+    @apply rounded-main border backdrop-blur-xl transition-all duration-200;
+    border-color: var(--app-line);
+    background: var(--app-panel);
+    box-shadow: var(--app-shadow-panel);
+  }
+
+  .stat-card:hover,
+  .toolbar-card:hover,
+  .module-card:hover,
+  .room-card:hover {
+    @apply -translate-y-0.5;
+    box-shadow: var(--app-shadow-lift);
+  }
+
+  .stat-card span {
+    @apply text-xs font-medium;
+    color: var(--app-muted);
+  }
+
+  .stat-card strong {
+    @apply mt-2 block text-3xl font-semibold tracking-[-0.05em];
+    color: var(--app-ink);
+  }
+
+  .stat-card-success {
+    border-color: color-mix(in srgb, var(--app-mint) 34%, transparent) !important;
+    background:
+      radial-gradient(circle at 88% 18%, color-mix(in srgb, var(--app-mint) 16%, transparent), transparent 9rem),
+      var(--app-panel) !important;
+  }
+
+  .stat-card-success span,
+  .stat-card-success strong {
+    color: var(--app-mint) !important;
+  }
+
+  .stat-card-danger {
+    border-color: color-mix(in srgb, var(--app-danger) 36%, transparent) !important;
+    background:
+      radial-gradient(circle at 88% 18%, color-mix(in srgb, var(--app-danger) 16%, transparent), transparent 9rem),
+      var(--app-panel) !important;
+  }
+
+  .stat-card-danger span,
+  .stat-card-danger strong {
+    color: var(--app-danger) !important;
+  }
+
+  .toolbar-card {
+    @apply my-4;
+  }
+
+  .dashboard-date-card .el-card__body {
+    @apply grid grid-cols-[minmax(180px,1fr)_auto] gap-3;
+  }
+
+  .toolbar-card .el-card__body {
+    @apply grid gap-3;
+    grid-template-columns: minmax(min(280px, 100%), 1fr) repeat(3, minmax(150px, 0.38fr));
+  }
+
+  .room-grid {
+    @apply grid gap-3;
+    grid-template-columns: repeat(auto-fill, minmax(min(245px, 100%), 1fr));
+  }
+
+  .room-card {
+    @apply relative min-h-[178px] cursor-pointer overflow-hidden;
+  }
+
+  .room-card::before {
+    content: '';
+    @apply absolute inset-y-0 left-0 w-1;
+    background: var(--app-mint);
+  }
+
+  .room-card.status-today_checkin::before,
+  .room-card.status-stayover::before {
+    background: var(--app-accent);
+  }
+
+  .room-card.status-due_out::before {
+    background: var(--app-amber);
+  }
+
+  .room-card.status-out_of_service::before,
+  .room-card.status-dirty::before {
+    background: var(--app-danger);
+  }
+
+  .room-top {
+    @apply flex items-start justify-between gap-3;
+  }
+
+  .room-no {
+    @apply text-3xl font-semibold tracking-[-0.045em];
+    color: var(--app-ink);
+  }
+
+  .room-type {
+    @apply my-3 text-sm;
+    color: var(--app-muted);
+  }
+
+  .facts {
+    @apply mt-3 grid grid-cols-2 gap-2;
+  }
+
+  .fact {
+    @apply rounded-[14px] border p-2.5;
+    border-color: var(--app-line);
+    background: var(--app-soft);
+  }
+
+  .fact small {
+    @apply mb-1 block text-[0.72rem];
+    color: var(--app-muted);
+  }
+
+  .fact strong {
+    @apply text-sm font-semibold;
+    color: var(--app-ink);
+  }
+
+  .note {
+    @apply mt-3 text-sm;
+    color: var(--app-danger);
+  }
+
+  .module-card {
+    @apply mb-4;
+  }
+
+  .module-head {
+    @apply flex flex-wrap items-center justify-between gap-3;
+  }
+
+  .create-room-form {
+    @apply grid items-end gap-3;
+    grid-template-columns: minmax(140px, 0.8fr) minmax(220px, 1.1fr) minmax(280px, 2fr) auto;
+  }
+
+  .create-room-form .el-form-item {
+    @apply mb-0;
+  }
+
+  .type-preview {
+    @apply self-end;
+  }
+
+  .type-form {
+    @apply grid items-end gap-3;
+    grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
+  }
+
+  .channel-form {
+    @apply grid items-end gap-3;
+    grid-template-columns: minmax(min(320px, 100%), 1fr) auto;
+  }
+
+  .channel-form .el-form-item {
+    @apply mb-0;
+  }
+
+  .type-form .el-button,
+  .create-room-form .el-button,
+  .channel-form .el-button {
+    @apply min-h-10;
+  }
+
+  .table-wrap {
+    @apply w-full overflow-x-auto rounded-main border;
+    border-color: var(--app-line);
+    background: color-mix(in srgb, var(--app-panel) 72%, transparent);
+  }
+
+  .rooms-draggable-table {
+    @apply w-full min-w-[1180px] border-collapse;
+  }
+
+  .rooms-draggable-table th,
+  .rooms-draggable-table td {
+    @apply border-b px-3 py-2 text-left align-middle;
+    border-color: var(--app-line);
+  }
+
+  .rooms-draggable-table th {
+    @apply text-xs font-semibold;
+    color: var(--app-muted);
+    background: var(--app-soft);
+  }
+
+  .rooms-draggable-table td:nth-child(1),
+  .rooms-draggable-table th:nth-child(1) {
+    @apply w-[76px];
+  }
+
+  .rooms-draggable-table td:nth-child(2),
+  .rooms-draggable-table td:nth-child(6) {
+    @apply w-[140px];
+  }
+
+  .rooms-draggable-table td:nth-child(3) {
+    @apply w-[190px];
+  }
+
+  .rooms-draggable-table td:nth-child(4),
+  .rooms-draggable-table td:nth-child(5) {
+    @apply w-[110px];
+  }
+
+  .rooms-draggable-table td:nth-child(7) {
+    @apply w-[180px];
+  }
+
+  .rooms-draggable-table td:nth-child(8),
+  .rooms-draggable-table th:nth-child(8) {
+    @apply w-[100px];
+  }
+
+  .rooms-draggable-table td:nth-child(9),
+  .rooms-draggable-table th:nth-child(9) {
+    @apply w-[260px];
+  }
+
+  .rooms-draggable-table tbody tr {
+    @apply transition-all duration-200;
+    background: color-mix(in srgb, var(--app-panel-strong) 62%, transparent);
+  }
+
+  .rooms-draggable-table tbody tr:hover {
+    background: var(--app-soft-hover);
+  }
+
+  .drag-handle {
+    @apply cursor-grab select-none !text-lg;
+    color: var(--app-accent);
+  }
+
+  .drag-handle .el-icon {
+    @apply pointer-events-none;
+  }
+
+  .drag-handle:active {
+    @apply cursor-grabbing;
+  }
+
+  .drag-chosen {
+    background: color-mix(in srgb, var(--app-accent) 12%, transparent) !important;
+  }
+
+  .drag-ghost {
+    @apply opacity-30;
+  }
+
+  .data-table {
+    @apply w-full overflow-hidden rounded-main border;
+    border-color: var(--app-line);
+    background: color-mix(in srgb, var(--app-panel) 72%, transparent);
+  }
+}
+
+@layer utilities {
+  .apple-scrollbar {
+    scrollbar-color: rgba(148, 163, 184, 0.3) transparent;
+  }
+}
+
+@layer components {
+  .el-card {
+    @apply !rounded-main;
+    border-color: var(--app-line) !important;
+    background: var(--app-panel) !important;
+    color: var(--app-ink) !important;
+  }
+
+  .el-card.stat-card-success {
+    border-color: color-mix(in srgb, var(--app-mint) 34%, transparent) !important;
+    background:
+      radial-gradient(circle at 88% 18%, color-mix(in srgb, var(--app-mint) 16%, transparent), transparent 9rem),
+      var(--app-panel) !important;
+  }
+
+  .el-card.stat-card-danger {
+    border-color: color-mix(in srgb, var(--app-danger) 36%, transparent) !important;
+    background:
+      radial-gradient(circle at 88% 18%, color-mix(in srgb, var(--app-danger) 16%, transparent), transparent 9rem),
+      var(--app-panel) !important;
+  }
+
+  .el-card__header {
+    border-color: var(--app-line) !important;
+  }
+
+  .el-input__wrapper,
+  .el-select__wrapper,
+  .el-textarea__inner {
+    @apply !rounded-[12px] !border !shadow-none transition-all duration-200;
+    border-color: var(--app-line) !important;
+    background: var(--app-panel-strong) !important;
+    color: var(--app-ink) !important;
+  }
+
+  .el-input__wrapper:hover,
+  .el-select__wrapper:hover,
+  .el-textarea__inner:hover {
+    border-color: color-mix(in srgb, var(--app-accent) 42%, transparent) !important;
+  }
+
+  .el-input__wrapper.is-focus,
+  .el-select__wrapper.is-focused,
+  .el-textarea__inner:focus {
+    border-color: color-mix(in srgb, var(--app-accent) 70%, transparent) !important;
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--app-accent) 10%, transparent) !important;
+  }
+
+  .el-input__inner,
+  .el-select__placeholder,
+  .el-textarea__inner {
+    color: var(--app-ink) !important;
+  }
+
+  .el-input__inner::placeholder,
+  .el-textarea__inner::placeholder {
+    color: var(--app-muted) !important;
+  }
+
+  .el-form-item__label,
+  .el-text,
+  .el-table th.el-table__cell {
+    color: var(--app-muted) !important;
+  }
+
+  .el-button {
+    @apply !rounded-[12px] !font-semibold transition-all duration-200;
+    border-color: var(--app-line) !important;
+  }
+
+  .el-button--primary {
+    @apply hover:!-translate-y-0.5;
+    border-color: color-mix(in srgb, var(--app-accent) 36%, transparent) !important;
+    background: color-mix(in srgb, var(--app-accent) 92%, transparent) !important;
+    color: var(--app-accent-contrast) !important;
+  }
+
+  .el-button--primary:hover {
+    background: var(--app-accent) !important;
+  }
+
+  .el-button--danger {
+    border-color: color-mix(in srgb, var(--app-danger) 36%, transparent) !important;
+    background: color-mix(in srgb, var(--app-danger) 14%, transparent) !important;
+    color: var(--app-danger) !important;
+  }
+
+  .el-button--danger:hover {
+    background: color-mix(in srgb, var(--app-danger) 22%, transparent) !important;
+  }
+
+  .el-button:not(.el-button--primary):not(.el-button--danger):not(.is-link) {
+    @apply hover:!-translate-y-0.5;
+    background: var(--app-soft) !important;
+    color: var(--app-ink) !important;
+  }
+
+  .el-button:not(.el-button--primary):not(.el-button--danger):not(.is-link):hover {
+    border-color: color-mix(in srgb, var(--app-accent) 42%, transparent) !important;
+    background: var(--app-soft-hover) !important;
+  }
+
+  .el-button.is-link {
+    @apply !px-0;
+    color: var(--app-accent) !important;
+  }
+
+  .el-button.is-link:hover {
+    color: var(--app-ink) !important;
+  }
+
+  .el-switch.is-checked .el-switch__core {
+    border-color: color-mix(in srgb, var(--app-accent) 42%, transparent) !important;
+    background: var(--app-accent) !important;
+  }
+
+  .el-switch__core {
+    border-color: var(--app-line) !important;
+    background: var(--app-panel-strong) !important;
+  }
+
+  .el-tag {
+    @apply !rounded-[8px];
+    border-color: var(--app-line) !important;
+    background: var(--app-soft) !important;
+    color: var(--app-ink) !important;
+  }
+
+  .el-tag.status-tag-active {
+    border-color: color-mix(in srgb, var(--app-mint) 38%, transparent) !important;
+    background: color-mix(in srgb, var(--app-mint) 14%, transparent) !important;
+    color: var(--app-mint) !important;
+  }
+
+  .el-tag.status-tag-inactive {
+    border-color: color-mix(in srgb, var(--app-danger) 42%, transparent) !important;
+    background: color-mix(in srgb, var(--app-danger) 15%, transparent) !important;
+    color: var(--app-danger) !important;
+  }
+
+  .el-tag.daily-status-occupied {
+    border-color: color-mix(in srgb, var(--app-mint) 38%, transparent) !important;
+    background: color-mix(in srgb, var(--app-mint) 14%, transparent) !important;
+    color: var(--app-mint) !important;
+  }
+
+  .el-tag.daily-status-dirty,
+  .el-tag.daily-status-offline {
+    border-color: color-mix(in srgb, var(--app-danger) 42%, transparent) !important;
+    background: color-mix(in srgb, var(--app-danger) 15%, transparent) !important;
+    color: var(--app-danger) !important;
+  }
+
+  .el-tag.daily-status-due-out {
+    border-color: color-mix(in srgb, var(--app-amber) 38%, transparent) !important;
+    background: color-mix(in srgb, var(--app-amber) 14%, transparent) !important;
+    color: var(--app-amber) !important;
+  }
+
+  .el-tag--success {
+    border-color: color-mix(in srgb, var(--app-mint) 32%, transparent) !important;
+    background: color-mix(in srgb, var(--app-mint) 12%, transparent) !important;
+    color: var(--app-mint) !important;
+  }
+
+  .el-tag--primary {
+    border-color: color-mix(in srgb, var(--app-accent) 32%, transparent) !important;
+    background: color-mix(in srgb, var(--app-accent) 12%, transparent) !important;
+    color: var(--app-accent) !important;
+  }
+
+  .el-tag--warning {
+    border-color: color-mix(in srgb, var(--app-amber) 32%, transparent) !important;
+    background: color-mix(in srgb, var(--app-amber) 12%, transparent) !important;
+    color: var(--app-amber) !important;
+  }
+
+  .el-tag--danger {
+    border-color: color-mix(in srgb, var(--app-danger) 32%, transparent) !important;
+    background: color-mix(in srgb, var(--app-danger) 12%, transparent) !important;
+    color: var(--app-danger) !important;
+  }
+
+  .el-table {
+    @apply !rounded-main;
+    background: color-mix(in srgb, var(--app-panel) 72%, transparent) !important;
+    color: var(--app-ink) !important;
+  }
+
+  .el-table tr,
+  .el-table th.el-table__cell,
+  .el-table td.el-table__cell {
+    border-color: var(--app-line) !important;
+    background: color-mix(in srgb, var(--app-panel) 72%, transparent) !important;
+  }
+
+  .el-table__row:hover td {
+    background: var(--app-soft-hover) !important;
+  }
+
+  .el-popper,
+  .el-picker-panel,
+  .el-message-box,
+  .el-drawer {
+    @apply !border;
+    border-color: var(--app-line) !important;
+    background: var(--app-panel-strong) !important;
+    color: var(--app-ink) !important;
+    box-shadow: var(--app-shadow-lift) !important;
+  }
+
+  .el-drawer__header,
+  .el-message-box__title {
+    color: var(--app-ink) !important;
+  }
+
+  .el-drawer__body {
+    @apply min-w-0 overflow-x-hidden;
+  }
+
+  .el-descriptions__body,
+  .el-descriptions__cell {
+    background: color-mix(in srgb, var(--app-panel) 72%, transparent) !important;
+    color: var(--app-ink) !important;
+  }
+
+  .el-descriptions__label {
+    color: var(--app-muted) !important;
+  }
+}
+
+@media (max-width: 960px) {
+  .toolbar-card .el-card__body,
+  .create-room-form,
+  .channel-form {
+    grid-template-columns: 1fr;
+  }
+
+  .type-preview {
+    @apply self-stretch;
+  }
+
+  .module-card .el-card__header,
+  .module-card .el-card__body {
+    @apply p-4;
+  }
+}
+
+@media (max-width: 560px) {
+  .shell {
+    width: min(100% - 16px, 1500px);
+    @apply pt-3;
+  }
+
+  .hero {
+    @apply p-5 pt-16;
+  }
+
+  .dashboard-date-card .el-card__body,
+  .facts {
+    grid-template-columns: 1fr;
+  }
+
+  .room-card {
+    @apply min-h-0;
+  }
+
+  .room-top {
+    @apply flex-col;
+  }
+
+  .room-no {
+    @apply text-2xl;
+  }
+
+  .main-nav {
+    @apply w-full;
+  }
+
+  .main-nav a {
+    @apply px-3;
+  }
+
+  .el-message-box {
+    width: calc(100vw - 28px) !important;
+  }
+}
+
+@media (min-width: 961px) and (max-width: 1220px) {
+  .create-room-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .type-preview,
+  .create-room-form .el-button {
+    grid-column: 1 / -1;
+  }
+}
